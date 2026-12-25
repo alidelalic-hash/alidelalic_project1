@@ -4,7 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Profile</title>
-    <link rel="stylesheet" href="../assets/profile.css">
+    <link rel="stylesheet" href="../assets/profile.css?v=2">
+    <script src="../assets/cv-render.js?v=2" defer></script>
+    <script src="../assets/profile.js?v=2" defer></script>
 </head>
 <body>
 
@@ -19,8 +21,10 @@
                 <a class="profile-nav-link" href="#/welcome">App Home</a>
                 <a class="profile-nav-link" href="#/main">Main</a>
                 <a class="profile-nav-link" href="#/friends">Friends</a>
-                <a class="profile-nav-link" href="#/signup">Sign up</a>
-                <a class="profile-nav-link" href="#/login">Log in</a>
+                <a class="profile-nav-link" href="#/maker">Create CV</a>
+                <a class="profile-nav-link" href="#/signup" data-guest>Sign up</a>
+                <a class="profile-nav-link" href="#/login" data-guest>Log in</a>
+                <a class="profile-nav-link" href="#/login" data-authenticated hidden data-logout>Log out</a>
                 <a class="profile-nav-link" href="#profile-settings">Settings</a>
                 <a class="profile-nav-link" href="#/profile" aria-current="page">Profile</a>
             </div>
@@ -31,26 +35,22 @@
             <div class="profile-content">
                 <aside class="profile-sidebar">
                     <div class="profile-avatar-ring">
-                        <img class="profile-avatar" src="../assets/imgs/Home.jpg" alt="Profile picture">
+                        <img class="profile-avatar" src="../assets/imgs/procon.webp" alt="Profile picture">
                     </div>
 
-                    <h1 id="profile-name">Ali Delalić</h1>
-                    <p class="profile-username">ali.delalic@stu.ibu.edu.ba</p>
+                    <h1 id="profile-name">Loading profile...</h1>
+                    <p class="profile-username">Loading username...</p>
 
-                    <div class="profile-social-counts" aria-label="Social statistics">
+                    <div class="profile-social-counts" aria-label="Friends count">
                         <div class="profile-social-count">
-                            <strong>24</strong><span>Following</span>
-                        </div>
-                        <div class="profile-social-count">
-                            <strong>1.2m</strong><span>Followers</span>
+                            <strong id="profile-friends-count">0</strong><span>Friends</span>
                         </div>
                     </div>
+                    <button type="button" id="profile-friend-button" class="profile-friend-button" hidden>Add friend</button>
 
                     <section aria-labelledby="profile-bio-heading">
                         <h2 class="profile-section-title" id="profile-bio-heading">Biography</h2>
-                        <p class="profile-bio">
-                            Expert in Web Development with a taste for horror, as the two are no different.
-                        </p>
+                        <p class="profile-bio">Loading biography...</p>
                     </section>
                 </aside>
 
@@ -63,20 +63,23 @@
                     </div>
 
                     <nav class="profile-cv-tabs" aria-label="CV collections">
-                        <a class="profile-cv-tab" href="#created-cvs" aria-current="true">
+                        <button class="profile-cv-tab" type="button" data-profile-tab="created" aria-current="true">
                             <span>Created CVs</span>
-                            <span class="profile-cv-count">4</span>
-                        </a>
-                        <a class="profile-cv-tab" href="#posted-cvs">
+                            <span class="profile-cv-count" id="created-cv-count">0</span>
+                        </button>
+                        <button class="profile-cv-tab" type="button" data-profile-tab="posted">
                             <span>Posted CVs</span>
-                            <span class="profile-cv-count">2</span>
-                        </a>
+                            <span class="profile-cv-count" id="posted-cv-count">0</span>
+                        </button>
+                        <button class="profile-cv-tab" type="button" data-profile-tab="shared" id="profile-shared-tab" hidden>
+                            <span>Shared with me</span>
+                            <span class="profile-cv-count" id="shared-cv-count">0</span>
+                        </button>
                     </nav>
 
                     <section class="profile-panel" id="created-cvs" aria-labelledby="created-cvs-heading">
                         <div class="profile-panel-heading">
                             <h3 id="created-cvs-heading">Created CVs</h3>
-                            <a class="profile-panel-link" href="#created-cvs">View all</a>
                         </div>
                         <p class="profile-empty-state">Your created CVs will appear here.</p>
                     </section>
@@ -84,22 +87,66 @@
                     <section class="profile-panel" id="posted-cvs" aria-labelledby="posted-cvs-heading">
                         <div class="profile-panel-heading">
                             <h3 id="posted-cvs-heading">Posted CVs</h3>
-                            <a class="profile-panel-link" href="#posted-cvs">View all</a>
                         </div>
                         <p class="profile-empty-state">Your posted CVs will appear here.</p>
                     </section>
-
-                    <section class="profile-panel" aria-labelledby="expertise-heading">
+                    <section class="profile-panel" id="shared-cvs" aria-labelledby="shared-cvs-heading" hidden>
                         <div class="profile-panel-heading">
-                            <h3 id="expertise-heading">Expertise</h3>
+                            <h3 id="shared-cvs-heading">Shared with me</h3>
                         </div>
-                        <ul class="profile-expertise-list">
-                            <li>UX Design</li>
-                            <li>HTML</li>
-                            <li>JavaScript</li>
-                            <li>CSS</li>
-                            <li>React</li>
-                        </ul>
+                        <p class="profile-empty-state">CVs shared with you will appear here.</p>
+                    </section>
+
+                    <section class="profile-settings-panel" id="profile-settings-panel" hidden aria-labelledby="profile-settings-heading">
+                        <div class="profile-panel-heading">
+                            <h3 id="profile-settings-heading">Profile settings</h3>
+                        </div>
+                        <form id="profile-settings-form">
+                            <label>Name<input id="profile-settings-name" type="text" maxlength="100"></label>
+                            <label>Username<input id="profile-settings-username" type="text" maxlength="50"></label>
+                            <label>Bio<textarea id="profile-settings-bio" maxlength="500" rows="4"></textarea></label>
+                            <div class="profile-avatar-upload">
+                                <label for="profile-settings-avatar">Profile photo</label>
+                                <label class="profile-avatar-drop" id="profile-avatar-drop" for="profile-settings-avatar-file">
+                                    <img id="profile-avatar-preview" alt="" hidden>
+                                    <span id="profile-avatar-placeholder">Drop a photo here or click to choose</span>
+                                    <input id="profile-settings-avatar-file" type="file" accept="image/jpeg,image/png" hidden>
+                                </label>
+                                <p id="profile-avatar-error" class="profile-avatar-error" role="status" aria-live="polite"></p>
+                                <input id="profile-settings-avatar" type="hidden">
+                                <button type="button" id="profile-remove-picture" class="profile-remove-picture">Remove picture</button>
+                            </div>
+                            <fieldset>
+                                <legend>Expertise</legend>
+                                <div class="profile-expertise-controls">
+                                    <input id="expertise-input" type="text" maxlength="40" placeholder="Add an expertise">
+                                    <button id="expertise-add" type="button">Add</button>
+                                </div>
+                                <div class="profile-expertise-heading-meta">
+                                    <span id="expertise-limit-message" role="status" aria-live="polite"></span>
+                                    <span id="expertise-counter">0 / 10</span>
+                                </div>
+                                <ul class="profile-expertise-list" id="profile-expertise-list"></ul>
+                            </fieldset>
+                            <button type="submit" class="profile-save-settings">Save profile</button>
+                        </form>
+                    </section>
+
+                    <section class="profile-panel" aria-labelledby="github-import-heading">
+                        <div class="profile-panel-heading">
+                            <h3 id="github-import-heading">Import GitHub profile</h3>
+                        </div>
+                        <div class="github-import-controls">
+                            <label for="github-username">GitHub username</label>
+                            <div class="github-import-input-row">
+                                <input id="github-username" type="text" maxlength="39" placeholder="Enter a GitHub username">
+                                <button id="github-import-button" type="button">
+                                    <span aria-hidden="true">GitHub</span>
+                                    <span>Import profile</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div id="github-import-result" role="status" aria-live="polite"></div>
                     </section>
                 </div>
             </div>

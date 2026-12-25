@@ -1,0 +1,24 @@
+[2026-12-23 22:43:30] [ERROR] GET /firstWebPage/alidelalic_project1/backend/api/v1/auth/github/callback status=500 SQLSTATE[HY000] [1049] Unknown database 'cv_social_db'
+[2026-12-23 22:43:45] [ERROR] GET /firstWebPage/alidelalic_project1/backend/api/v1/auth/github/callback status=500 SQLSTATE[HY000] [1049] Unknown database 'cv_social_db'
+[2026-12-24 22:24:59] [ERROR] Authentication failed: Expired token
+[2026-12-24 23:17:20] [ERROR] User lookup failed during authentication: SQLSTATE[HY000] [2002] No connection could be made because the target machine actively refused it
+[2026-12-24 23:17:22] [ERROR] User lookup failed during authentication: SQLSTATE[HY000] [2002] No connection could be made because the target machine actively refused it
+[2026-12-24 23:17:24] [ERROR] User lookup failed during authentication: SQLSTATE[HY000] [2002] No connection could be made because the target machine actively refused it
+[2026-12-24 23:24:20] [ERROR] GET /firstWebPage/alidelalic_project1/backend/api/v1/auth/github/callback status=500 SQLSTATE[HY000] [2002] No connection could be made because the target machine actively refused it
+[2026-12-24 23:47:54] [ERROR] GET /firstWebPage/alidelalic_project1/backend/api/v1/users/search status=400 Invalid record ID.
+[2026-12-24 23:48:16] [ERROR] POST /firstWebPage/alidelalic_project1/backend/api/v1/cvs status=400 Request body must be valid JSON.
+[2026-12-24 23:49:28] [ERROR] PUT /firstWebPage/alidelalic_project1/backend/api/v1/posts/8/reaction status=500 SQLSTATE[23000]: Integrity constraint violation: 1452 Cannot add or update a child row: a foreign key constraint fails (`cv_social_db`.`post_reactions`, CONSTRAINT `fk_post_reactions_post` FOREIGN KEY (`post_id`) REFERENCES `posts` (`id`) ON DELETE CASCADE)
+[2026-12-25 00:38:28] [ERROR] POST /firstWebPage/alidelalic_project1/backend/api/v1/auth/login status=400 Invalid email or password.
+[2026-12-25 00:38:29] [ERROR] POST /firstWebPage/alidelalic_project1/backend/api/v1/auth/login status=400 Invalid email or password.
+[2026-12-25 00:38:29] [ERROR] POST /firstWebPage/alidelalic_project1/backend/api/v1/auth/login status=400 Invalid email or password.
+[2026-12-25 00:38:29] [ERROR] POST /firstWebPage/alidelalic_project1/backend/api/v1/auth/login status=400 Invalid email or password.
+[2026-12-25 00:38:30] [ERROR] POST /firstWebPage/alidelalic_project1/backend/api/v1/auth/login status=400 Invalid email or password.
+[2026-12-25 00:38:30] [ERROR] POST /firstWebPage/alidelalic_project1/backend/api/v1/auth/login status=400 Invalid email or password.
+[2026-12-25 00:38:30] [ERROR] POST /firstWebPage/alidelalic_project1/backend/api/v1/auth/login status=400 Invalid email or password.
+[2026-12-25 00:38:31] [ERROR] POST /firstWebPage/alidelalic_project1/backend/api/v1/auth/login status=400 Invalid email or password.
+[2026-12-25 00:38:31] [ERROR] POST /firstWebPage/alidelalic_project1/backend/api/v1/auth/login status=400 Invalid email or password.
+[2026-12-25 00:38:31] [ERROR] POST /firstWebPage/alidelalic_project1/backend/api/v1/auth/login status=400 Invalid email or password.
+[2026-12-25 00:38:31] [ERROR] POST /firstWebPage/alidelalic_project1/backend/api/v1/auth/login status=400 Invalid email or password.
+[2026-12-25 00:38:31] [ERROR] POST /firstWebPage/alidelalic_project1/backend/api/v1/auth/login status=400 Invalid email or password.
+[2026-12-25 00:38:32] [ERROR] POST /firstWebPage/alidelalic_project1/backend/api/v1/auth/login status=400 Invalid email or password.
+[2026-12-25 00:38:32] [ERROR] POST /firstWebPage/alidelalic_project1/backend/api/v1/auth/login status=400 Invalid email or password.

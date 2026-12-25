@@ -5,8 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#334b91">
     <title>Main | CVer</title>
-    <link rel="stylesheet" href="../assets/main.css">
-    <script src="../assets/main.js" defer></script>
+    <link rel="stylesheet" href="../assets/main.css?v=2">
+    <script src="../assets/cv-render.js?v=2" defer></script>
+    <script src="../assets/main.js?v=2" defer></script>
 </head>
 <body>
     <div class="main-app">
@@ -34,7 +35,7 @@
                         <img class="main-gear-icon" src="../assets/imgs/gear.webp" alt="" aria-hidden="true">
                     </summary>
                     <div class="main-quick-menu-panel">
-                        <a class="main-quick-menu-link" href="#/login">Log out</a>
+                        <a class="main-quick-menu-link" href="#/login" data-logout>Log out</a>
                         <a class="main-quick-menu-link" href="#/profile#profile-settings">Profile options</a>
                         <details class="main-status-picker">
                             <summary class="main-status-heading">Set status</summary>
@@ -60,7 +61,7 @@
                 </details>
 
                 <a class="main-profile-link" href="#/profile" aria-label="Open your profile">
-                    <img class="main-profile-avatar" src="../assets/imgs/Home.jpg" alt="Profile picture">
+                    <img class="main-profile-avatar" src="../assets/imgs/procon.webp" alt="Profile picture">
                     <span class="main-user-status status-green" id="user-status" aria-label="Status: Available"></span>
                 </a>
             </div>
@@ -75,6 +76,10 @@
                 <span class="main-sidebar-caption">Your CV workspace</span>
             </div>
             <nav class="main-sidebar-nav">
+                <a class="main-sidebar-link" href="#/maker">
+                    <span class="main-nav-icon" aria-hidden="true">＋</span>
+                    <span>Create CV</span>
+                </a>
                 <a class="main-sidebar-link" href="#/profile#profile-settings">
                     <span class="main-nav-icon" aria-hidden="true">⚙</span>
                     <span>Settings</span>
@@ -130,140 +135,34 @@
                 </div>
             </section>
 
-            <section class="main-community" id="cv-posts" aria-labelledby="community-title">
+            <section class="main-admin-panel" id="admin-panel" data-admin-only hidden aria-labelledby="admin-panel-title">
+                <div class="main-community-heading">
+                    <div>
+                        <p class="main-eyebrow">Administrator tools</p>
+                        <h2 id="admin-panel-title">Admin workspace</h2>
+                    </div>
+                </div>
+                <nav class="admin-crud-tabs" aria-label="Admin entity selection">
+                    <button type="button" data-admin-entity="users" data-admin-id="id">Users</button>
+                    <button type="button" data-admin-entity="friendships" data-admin-id="relation_id">Friendships</button>
+                    <button type="button" data-admin-entity="posts" data-admin-id="id">Posts</button>
+                    <button type="button" data-admin-entity="templates" data-admin-id="id">Templates</button>
+                    <button type="button" data-admin-entity="styles" data-admin-id="id">Styles</button>
+                    <button type="button" data-admin-entity="cvs" data-admin-id="id">CVs</button>
+                    <button type="button" data-admin-entity="template-styles" data-admin-id="id">Template styles</button>
+                </nav>
+                <div id="admin-crud-content" class="admin-crud-content" aria-live="polite"></div>
+            </section>
+
+            <section class="main-feed" id="cv-feed" aria-labelledby="feed-title">
                 <div class="main-community-heading">
                     <div>
                         <p class="main-eyebrow">From the community</p>
-                        <h2 id="community-title">CV posts</h2>
-                        <p>Discover CVs shared by other creators.</p>
+                        <h2 id="feed-title">CV feed</h2>
                     </div>
-                    <span class="main-community-note">Sample posts · reactions are page-only demos</span>
                 </div>
-
-                <article class="main-post-card" data-post-card>
-                    <header class="main-post-header">
-                        <div class="main-post-avatar main-post-avatar-blue" aria-hidden="true">JM</div>
-                        <div class="main-post-author">
-                            <h3>Jordan Miller</h3>
-                            <p>@jordanmiller <span aria-hidden="true">·</span> 2 hours ago</p>
-                        </div>
-                        <span class="main-post-type">UX Designer CV</span>
-                    </header>
-                    <div class="main-post-preview">
-                        <div class="main-post-preview-top">
-                            <span class="main-post-preview-name">JORDAN MILLER</span>
-                            <span class="main-post-preview-role">PRODUCT DESIGNER</span>
-                        </div>
-                        <div class="main-post-preview-body">
-                            <div class="main-post-preview-column">
-                                <span class="main-post-preview-heading">PROFILE</span>
-                                <span class="main-post-preview-line"></span>
-                                <span class="main-post-preview-line"></span>
-                                <span class="main-post-preview-line short"></span>
-                                <span class="main-post-preview-heading">EXPERIENCE</span>
-                                <span class="main-post-preview-line"></span>
-                                <span class="main-post-preview-line short"></span>
-                            </div>
-                            <div class="main-post-preview-column">
-                                <span class="main-post-preview-heading">SELECTED WORK</span>
-                                <span class="main-post-preview-block"></span>
-                                <span class="main-post-preview-heading">SKILLS</span>
-                                <span class="main-post-preview-tags">RESEARCH · FIGMA · UI</span>
-                            </div>
-                        </div>
-                    </div>
-                    <p class="main-post-caption">A clean, editorial layout focused on product design and measurable impact.</p>
-                    <div class="main-post-actions" aria-label="Post interactions">
-                        <button class="main-post-action" type="button" data-post-action="like"
-                                aria-pressed="false" aria-label="Like Jordan's CV">
-                            <span class="main-post-action-icon" aria-hidden="true">♥</span>
-                            <span data-post-count="likes">128</span>
-                            <span class="main-post-action-label">Likes</span>
-                        </button>
-                        <button class="main-post-action" type="button" data-post-action="dislike"
-                                aria-pressed="false" aria-label="Dislike Jordan's CV">
-                            <span class="main-post-action-icon" aria-hidden="true">▾</span>
-                            <span data-post-count="dislikes">3</span>
-                            <span class="main-post-action-label">Dislikes</span>
-                        </button>
-                        <button class="main-post-action" type="button" data-open-comments
-                                data-comment-template="jordan-comments" data-comment-count="3"
-                                aria-controls="comments-drawer" aria-expanded="false"
-                                aria-label="Show 3 comments on Jordan's CV">
-                            <span class="main-post-action-icon" aria-hidden="true">▢</span>
-                            <span data-post-count="comments">3</span>
-                            <span class="main-post-action-label">Comments</span>
-                        </button>
-                        <button class="main-post-action" type="button" data-post-action="download"
-                                aria-label="Download Jordan's sample CV">
-                            <span class="main-post-action-icon" aria-hidden="true">↓</span>
-                            <span data-post-count="downloads">46</span>
-                            <span class="main-post-action-label">Downloads</span>
-                        </button>
-                    </div>
-                </article>
-
-                <article class="main-post-card" data-post-card>
-                    <header class="main-post-header">
-                        <div class="main-post-avatar main-post-avatar-gold" aria-hidden="true">AK</div>
-                        <div class="main-post-author">
-                            <h3>Amara Khan</h3>
-                            <p>@amarakhan <span aria-hidden="true">·</span> yesterday</p>
-                        </div>
-                        <span class="main-post-type">Marketing CV</span>
-                    </header>
-                    <div class="main-post-preview main-post-preview-warm">
-                        <div class="main-post-preview-top">
-                            <span class="main-post-preview-name">AMARA KHAN</span>
-                            <span class="main-post-preview-role">BRAND STRATEGIST</span>
-                        </div>
-                        <div class="main-post-preview-body">
-                            <div class="main-post-preview-column">
-                                <span class="main-post-preview-heading">ABOUT</span>
-                                <span class="main-post-preview-line"></span>
-                                <span class="main-post-preview-line short"></span>
-                                <span class="main-post-preview-heading">CAREER</span>
-                                <span class="main-post-preview-line"></span>
-                                <span class="main-post-preview-line"></span>
-                            </div>
-                            <div class="main-post-preview-column">
-                                <span class="main-post-preview-heading">HIGHLIGHTS</span>
-                                <span class="main-post-preview-block"></span>
-                                <span class="main-post-preview-heading">EXPERTISE</span>
-                                <span class="main-post-preview-tags">STRATEGY · CONTENT · SEO</span>
-                            </div>
-                        </div>
-                    </div>
-                    <p class="main-post-caption">Sharing my latest CV refresh: warm colors, concise experience, and campaign results up front.</p>
-                    <div class="main-post-actions" aria-label="Post interactions">
-                        <button class="main-post-action" type="button" data-post-action="like"
-                                aria-pressed="false" aria-label="Like Amara's CV">
-                            <span class="main-post-action-icon" aria-hidden="true">♥</span>
-                            <span data-post-count="likes">94</span>
-                            <span class="main-post-action-label">Likes</span>
-                        </button>
-                        <button class="main-post-action" type="button" data-post-action="dislike"
-                                aria-pressed="false" aria-label="Dislike Amara's CV">
-                            <span class="main-post-action-icon" aria-hidden="true">▾</span>
-                            <span data-post-count="dislikes">1</span>
-                            <span class="main-post-action-label">Dislikes</span>
-                        </button>
-                        <button class="main-post-action" type="button" data-open-comments
-                                data-comment-template="amara-comments" data-comment-count="3"
-                                aria-controls="comments-drawer" aria-expanded="false"
-                                aria-label="Show 3 comments on Amara's CV">
-                            <span class="main-post-action-icon" aria-hidden="true">▢</span>
-                            <span data-post-count="comments">3</span>
-                            <span class="main-post-action-label">Comments</span>
-                        </button>
-                        <button class="main-post-action" type="button" data-post-action="download"
-                                aria-label="Download Amara's sample CV">
-                            <span class="main-post-action-icon" aria-hidden="true">↓</span>
-                            <span data-post-count="downloads">31</span>
-                            <span class="main-post-action-label">Downloads</span>
-                        </button>
-                    </div>
-                </article>
+                <div id="main-feed-list" class="main-feed-list" aria-live="polite"></div>
+                <button type="button" id="main-feed-load-more" class="main-feed-load-more" hidden>Load more</button>
             </section>
 
             <div class="main-secondary-grid">
@@ -271,14 +170,14 @@
                     <div class="main-section-icon" aria-hidden="true">?</div>
                     <div>
                         <h2 id="faq-title">Frequently asked questions</h2>
-                        <p>Helpful answers will be added here.</p>
+                        <p>Use the Maker to create a CV. Open Profile to edit your account and expertise. Share published CVs from the CV view.</p>
                     </div>
                 </section>
                 <section class="main-placeholder-card" id="contact-us" aria-labelledby="contact-title">
                     <div class="main-section-icon" aria-hidden="true">✉</div>
                     <div>
                         <h2 id="contact-title">Contact Us</h2>
-                        <p>Contact information will be available here.</p>
+                        <p>Contact: support@cver.example (placeholder — replace with the project contact address).</p>
                     </div>
                 </section>
             </div>
@@ -298,56 +197,13 @@
                         aria-label="Close comments">&times;</button>
             </header>
             <div class="main-comments-list" id="comments-list" aria-live="polite"></div>
-            <p class="main-comments-footer">Showing all sample comments for this CV.</p>
+            <form class="main-comments-form" id="main-comments-form">
+                <label for="main-comment-body">Add a comment</label>
+                <textarea id="main-comment-body" maxlength="500" rows="3" required></textarea>
+                <button type="submit">Post comment</button>
+            </form>
         </aside>
 
-        <template id="jordan-comments">
-            <article class="main-comment">
-                <div class="main-comment-avatar main-comment-avatar-lilac" aria-hidden="true">SL</div>
-                <div class="main-comment-content">
-                    <p><strong>Sam Lee</strong><span>2 hours ago</span></p>
-                    <p>Love the clear project summaries. It is easy to see the impact of each case study!</p>
-                </div>
-            </article>
-            <article class="main-comment">
-                <div class="main-comment-avatar main-comment-avatar-mint" aria-hidden="true">TR</div>
-                <div class="main-comment-content">
-                    <p><strong>Taylor Reed</strong><span>1 hour ago</span></p>
-                    <p>Great use of whitespace. The hierarchy makes the experience section really easy to scan.</p>
-                </div>
-            </article>
-            <article class="main-comment">
-                <div class="main-comment-avatar main-comment-avatar-peach" aria-hidden="true">DC</div>
-                <div class="main-comment-content">
-                    <p><strong>Devon Carter</strong><span>35 minutes ago</span></p>
-                    <p>The selected work section is a smart touch for a product design CV.</p>
-                </div>
-            </article>
-        </template>
-
-        <template id="amara-comments">
-            <article class="main-comment">
-                <div class="main-comment-avatar main-comment-avatar-mint" aria-hidden="true">RC</div>
-                <div class="main-comment-content">
-                    <p><strong>Riley Chen</strong><span>yesterday</span></p>
-                    <p>The results-first format is excellent. Those metrics really stand out.</p>
-                </div>
-            </article>
-            <article class="main-comment">
-                <div class="main-comment-avatar main-comment-avatar-lilac" aria-hidden="true">DP</div>
-                <div class="main-comment-content">
-                    <p><strong>Dev Patel</strong><span>yesterday</span></p>
-                    <p>Saving this color palette! It feels warm and professional at the same time.</p>
-                </div>
-            </article>
-            <article class="main-comment">
-                <div class="main-comment-avatar main-comment-avatar-peach" aria-hidden="true">MS</div>
-                <div class="main-comment-content">
-                    <p><strong>Morgan Shaw</strong><span>18 hours ago</span></p>
-                    <p>Concise and memorable. The campaign highlights make your strengths clear.</p>
-                </div>
-            </article>
-        </template>
     </div>
 </body>
 </html>

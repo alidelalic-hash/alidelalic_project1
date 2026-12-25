@@ -121,7 +121,7 @@ if (signupForm) {
         captchaInput.focus();
     });
 
-    signupForm.addEventListener("submit", (event) => {
+    signupForm.addEventListener("submit", async (event) => {
         event.preventDefault();
         signupNotice.hidden = true;
 
@@ -138,8 +138,39 @@ if (signupForm) {
             return;
         }
 
-        signupNotice.textContent = "All fields passed frontend validation. Account creation is not connected yet, so no account was created.";
+        const submitButton = signupForm.querySelector('button[type="submit"]');
+        submitButton.disabled = true;
+        signupNotice.textContent = "Creating your account...";
         signupNotice.hidden = false;
+
+        try {
+            const response = await fetch(`${window.CVER_API_BASE}/auth/register`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                credentials: "include",
+                body: JSON.stringify({
+                    name: nameInput.value.trim(),
+                    phone: phoneInput.value.trim(),
+                    email: emailInput.value.trim(),
+                    password: passwordInput.value
+                })
+            });
+            const result = await response.json();
+            if (!response.ok) {
+                throw new Error(result.error || "Account creation failed.");
+            }
+
+            localStorage.setItem("cver-jwt", result.data.token);
+            localStorage.setItem("cver-current-user", JSON.stringify(result.data.user));
+            signupNotice.textContent = "Account created successfully.";
+            window.setTimeout(() => {
+                window.location.hash = "#/main";
+            }, 500);
+        } catch (error) {
+            signupNotice.textContent = error.message;
+        } finally {
+            submitButton.disabled = false;
+        }
     });
 
     showCaptchaChallenge();
