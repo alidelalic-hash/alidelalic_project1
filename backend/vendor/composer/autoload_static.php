@@ -15,12 +15,20 @@ class ComposerStaticInitd61a0cb6fcf6ab3ffe7746c206409094
         array (
             'flight\\' => 7,
         ),
+        'F' =>
+        array (
+            'Firebase\\JWT\\' => 13,
+        ),
     );
 
     public static $prefixDirsPsr4 = array (
         'flight\\' =>
         array (
             0 => __DIR__ . '/..' . '/flightphp/core/flight',
+        ),
+        'Firebase\\JWT\\' =>
+        array (
+            0 => __DIR__ . '/..' . '/firebase/php-jwt/src',
         ),
     );
 

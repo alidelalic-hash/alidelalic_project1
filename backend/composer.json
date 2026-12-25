@@ -1,5 +1,6 @@
 {
     "require": {
-        "flightphp/core": "^3.19"
+        "flightphp/core": "^3.19",
+        "firebase/php-jwt": "^7.3.1"
     }
 }
