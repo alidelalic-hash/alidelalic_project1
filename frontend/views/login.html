@@ -1,7 +1,9 @@
     <!DOCTYPE html>
     <html lang="en">
     <head>
-        <link rel="stylesheet" href="../assets/login.css">
+        <link rel="stylesheet" href="../assets/login.css?v=2">
+        <script src="../assets/api.js?v=2" defer></script>
+        <script src="../assets/login.js?v=2" defer></script>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Login - CVer</title>
@@ -16,11 +18,6 @@
                 <p class="login-eyebrow">Your next chapter starts here</p>
                 <h1>Make your experience impossible to miss.</h1>
                 <p>Sign in to create, refine, and share a CV that feels like you.</p>
-            </div>
-            <div class="login-decoration" aria-hidden="true">
-                <span class="login-decoration-line"></span>
-                <span class="login-decoration-dot"></span>
-                <span class="login-decoration-line login-decoration-line-short"></span>
             </div>
         </div>
 
@@ -40,7 +37,6 @@
                     <div class="login-field">
                         <div class="login-label-row">
                             <label class="form-label" for="login-password">Password</label>
-                            <a class="login-text-link" href="#">Forgot password?</a>
                         </div>
                         <input class="form-control" id="login-password" name="password" type="password"
                                autocomplete="current-password" placeholder="Enter your password">
@@ -53,9 +49,9 @@
 
                 <div class="login-divider" aria-hidden="true"><span>or continue with</span></div>
 
-                <button class="btn-login-google" type="button">
-                    <img class="login-google-icon" src="../assets/imgs/Google.webp" alt="google logo" size="20" width="20" height="20" display="inline-block" background-color="red" >
-                    <span>Sign in with Google</span>
+                <button class="btn-login-google" id="github-login" type="button">
+                    <span aria-hidden="true">GitHub</span>
+                    <span>Sign in with GitHub</span>
                 </button>
 
                 <p class="login-signup">New to CVer? <a class="login-text-link" href="#/signup">Create an account</a></p>

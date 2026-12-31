@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV | CVer</title>
+    <link rel="stylesheet" href="../assets/cv.css?v=2">
+    <script src="../assets/cv-render.js?v=2" defer></script>
+    <script src="../assets/cv.js?v=2" defer></script>
+</head>
+<body>
+    <main class="cv-page">
+        <header class="cv-navbar">
+            <button class="cv-back" type="button" id="cv-back">Back</button>
+            <a class="cv-brand" href="#/main">CVer</a>
+            <div class="cv-owner-actions" id="cv-owner-actions" hidden>
+                <button type="button" id="cv-edit">Edit</button>
+                <button type="button" id="cv-publish">Publish</button>
+                <button type="button" id="cv-unpublish" hidden>Unpublish</button>
+                <button type="button" id="cv-delete">Delete</button>
+                <button type="button" id="cv-share">Share</button>
+            </div>
+            <button class="cv-download" type="button" id="cv-download">Download</button>
+        </header>
+        <div class="cv-state" id="cv-state" role="status" aria-live="polite">Loading CV...</div>
+        <section class="cv-content" id="cv-content" hidden></section>
+    </main>
+</body>
+</html>

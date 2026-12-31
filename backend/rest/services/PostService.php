@@ -3,15 +3,31 @@
 require_once __DIR__ . '/BaseService.php';
 require_once __DIR__ . '/../dao/PostDao.php';
 require_once __DIR__ . '/../dao/UserDao.php';
+require_once __DIR__ . '/../dao/CvDao.php';
 
 class PostService extends BaseService
 {
     private $userDao;
+    private $cvDao;
 
     public function __construct(?PDO $connection = null)
     {
         $this->dao = new PostDao($connection);
         $this->userDao = new UserDao($connection);
+        $this->cvDao = new CvDao($connection);
+    }
+
+    public function assertCvOwnedBy($cvId, $userId)
+    {
+        if ($cvId === null) {
+            return;
+        }
+        $cv = filter_var($cvId, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]) === false
+            ? null
+            : $this->cvDao->findById($cvId);
+        if ($cv === null || (int) $cv['created_by_user_Id'] !== (int) $userId) {
+            throw new RuntimeException('You can only post your own CV.', 403);
+        }
     }
 
     protected function validateCreate(array $data)

@@ -6,6 +6,6 @@ class PostDao extends BaseDao
 {
     public function __construct(?PDO $connection = null)
     {
-        parent::__construct('posts', 'id', ['title', 'body', 'user_id', 'status', 'created_at'], $connection);
+        parent::__construct('posts', 'id', ['title', 'body', 'user_id', 'status', 'created_at', 'cv_id', 'downloads'], $connection);
     }
 }

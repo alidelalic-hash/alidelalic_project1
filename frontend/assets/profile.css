@@ -1,3 +1,7 @@
+body {
+    margin: 0;
+}
+
 .profile-page {
         --profile-ink: #182337;
         --profile-muted: #6f7b8d;
@@ -273,6 +277,147 @@
         font-weight: 700;
     }
 
+    .profile-cv-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-top: 8px;
+        border: 1px solid #e2e7ef;
+        border-radius: 10px;
+        padding: 12px 14px;
+        color: #303d52;
+        text-decoration: none;
+    }
+
+    .profile-cv-row:hover {
+        border-color: #c6d1fa;
+        background: #f8faff;
+    }
+
+    .profile-cv-row span {
+        border-radius: 999px;
+        padding: 5px 8px;
+        background: #edf2ff;
+        color: #5269aa;
+        font-size: 10px;
+        font-weight: 700;
+        text-transform: capitalize;
+    }
+
+    .profile-friend-button {
+        min-height: 38px;
+        border: 1px solid #ccd5e5;
+        border-radius: 9px;
+        padding: 8px 12px;
+        background: #fff;
+        color: #334b91;
+        font-weight: 700;
+    }
+
+    .profile-settings-panel {
+        margin-top: 20px;
+        border: 1px solid var(--profile-border);
+        border-radius: 13px;
+        padding: 20px;
+        background: #fff;
+    }
+
+    .profile-settings-panel[hidden] {
+        display: none;
+    }
+
+    .profile-settings-panel form {
+        display: grid;
+        gap: 12px;
+    }
+
+    .profile-settings-panel form > label {
+        display: grid;
+        gap: 6px;
+        color: #303d52;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .profile-settings-panel input,
+    .profile-settings-panel textarea {
+        min-height: 42px;
+        border: 1px solid #ccd5e5;
+        border-radius: 10px;
+        padding: 9px 12px;
+        font: inherit;
+    }
+
+    .profile-save-settings {
+        min-height: 42px;
+        border: 0;
+        border-radius: 10px;
+        background: #4569e8;
+        color: #fff;
+        font-weight: 700;
+    }
+
+    .profile-avatar-upload {
+        display: grid;
+        gap: 8px;
+    }
+
+    .profile-avatar-upload > label {
+        color: #303d52;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .profile-avatar-drop {
+        display: grid;
+        min-height: 150px;
+        place-items: center;
+        overflow: hidden;
+        border: 2px dashed #bcc7da;
+        border-radius: 14px;
+        background: #f8faff;
+        color: #6f7b8d;
+        cursor: pointer;
+        text-align: center;
+    }
+
+    .profile-avatar-drop.is-dragging {
+        border-color: #4569e8;
+        background: #edf2ff;
+    }
+
+    .profile-avatar-drop img {
+        width: 120px;
+        height: 120px;
+        border: 3px solid #fff;
+        border-radius: 50%;
+        object-fit: cover;
+        box-shadow: 0 0 0 1px #dfe5f1;
+    }
+
+    .profile-avatar-error {
+        min-height: 18px;
+        margin: 0;
+        color: #a84c5c;
+        font-size: 11px;
+        font-weight: 650;
+    }
+
+    .profile-remove-picture {
+        min-height: 38px;
+        border: 1px solid #e2b7bf;
+        border-radius: 9px;
+        background: #fff;
+        color: #a84c5c;
+        font-weight: 700;
+    }
+
+    .profile-remove-picture:hover {
+        border-color: #c96a7a;
+        background: #fff7f8;
+    }
+
     .profile-panel {
         margin-top: 20px;
         padding: 20px;
@@ -327,13 +472,258 @@
     }
 
     .profile-expertise-list li {
-        padding: 7px 10px;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 7px 8px 7px 10px;
         border: 1px solid #e2e8ff;
-        border-radius: 7px;
+        border-radius: 999px;
         background: #f5f7ff;
         color: #4e63a7;
         font-size: 11px;
         font-weight: 600;
+    }
+
+    .profile-expertise-list li button {
+        display: grid;
+        width: 22px;
+        height: 22px;
+        place-items: center;
+        border: 0;
+        border-radius: 50%;
+        background: transparent;
+        color: #7a86a3;
+        font-size: 16px;
+        line-height: 1;
+    }
+
+    .profile-expertise-list li button:hover {
+        background: #e8edff;
+        color: #334b91;
+    }
+
+    .profile-expertise-heading-meta {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        margin-left: auto;
+    }
+
+    #expertise-counter {
+        min-width: 48px;
+        color: #657187;
+        font-size: 11px;
+        font-weight: 700;
+        text-align: right;
+    }
+
+    #expertise-limit-message {
+        color: #b44d5c;
+        font-size: 11px;
+        font-weight: 700;
+        opacity: 0;
+        transform: translateY(3px);
+        transition: opacity 180ms ease, transform 180ms ease;
+    }
+
+    #expertise-limit-message.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .profile-expertise-controls {
+        display: grid;
+        grid-template-columns: minmax(180px, 1fr) auto;
+        gap: 8px;
+        margin-bottom: 14px;
+    }
+
+    #expertise-input {
+        min-height: 42px;
+        border: 1px solid #cfd8ea;
+        border-radius: 10px;
+        padding: 9px 12px;
+        background: #fff;
+        color: var(--profile-ink);
+    }
+
+    #expertise-add {
+        min-height: 42px;
+        border: 0;
+        border-radius: 10px;
+        padding: 9px 16px;
+        background: var(--profile-blue);
+        color: #fff;
+        font-weight: 700;
+        box-shadow: 0 8px 16px rgba(69, 105, 232, 0.14);
+    }
+
+    #expertise-add:hover {
+        background: #385bd1;
+    }
+
+    #expertise-add:active {
+        transform: translateY(1px);
+    }
+
+    #expertise-add[aria-disabled="true"] {
+        cursor: not-allowed;
+        background: #ccd5e5;
+        box-shadow: none;
+    }
+
+    #github-import-heading + *,
+    #github-import-heading {
+        overflow-wrap: anywhere;
+    }
+
+    .github-import-controls {
+        display: grid;
+        gap: 8px;
+    }
+
+    .github-import-controls label {
+        color: #303d52;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .github-import-input-row {
+        display: grid;
+        grid-template-columns: minmax(180px, 1fr) auto;
+        gap: 8px;
+    }
+
+    #github-username {
+        min-height: 46px;
+        width: 100%;
+        border: 1px solid #cfd8ea;
+        border-radius: 11px;
+        padding: 10px 13px;
+        background: #fff;
+        color: var(--profile-ink);
+        box-shadow: inset 0 1px 2px rgba(35, 52, 90, 0.03);
+    }
+
+    #github-username:focus {
+        border-color: var(--profile-blue);
+        box-shadow: 0 0 0 3px rgba(69, 105, 232, 0.12);
+        outline: none;
+    }
+
+    #github-import-button {
+        display: inline-flex;
+        min-height: 46px;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        border: 0;
+        border-radius: 11px;
+        padding: 9px 14px;
+        background: #24292f;
+        color: #fff;
+        font-weight: 750;
+        box-shadow: 0 8px 18px rgba(36, 41, 47, 0.16);
+    }
+
+    #github-import-button span:first-child {
+        display: grid;
+        width: 22px;
+        height: 22px;
+        place-items: center;
+        border: 1px solid rgba(255, 255, 255, 0.38);
+        border-radius: 50%;
+        font-size: 8px;
+        letter-spacing: -0.5px;
+    }
+
+    #github-import-button:hover {
+        background: #11151a;
+    }
+
+    .github-import-result {
+        margin-top: 16px;
+        padding: 18px;
+        border: 1px solid var(--profile-border);
+        border-radius: 14px;
+        background: linear-gradient(145deg, #fbfcff, #f3f6fd);
+        box-shadow: 0 10px 24px rgba(35, 52, 90, 0.06);
+    }
+
+    .github-profile-summary {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+    }
+
+    .github-profile-summary strong {
+        color: var(--profile-ink);
+        font-size: 15px;
+    }
+
+    .github-profile-summary img {
+        width: 64px;
+        height: 64px;
+        flex: 0 0 auto;
+        border: 3px solid #fff;
+        border-radius: 50%;
+        object-fit: cover;
+        box-shadow: 0 0 0 1px #dfe5f1;
+    }
+
+    .github-profile-summary p {
+        margin: 4px 0 0;
+        color: var(--profile-muted);
+        line-height: 1.5;
+    }
+
+    .github-profile-link {
+        display: inline-block;
+        color: var(--profile-blue);
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+    .github-profile-link:hover {
+        text-decoration: underline;
+    }
+
+    .github-import-actions {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-top: 12px;
+    }
+
+    .github-import-remove {
+        min-height: 38px;
+        border: 1px solid #e2b7bf;
+        border-radius: 9px;
+        padding: 8px 12px;
+        background: #fff;
+        color: #a84c5c;
+        font-weight: 700;
+    }
+
+    .github-import-remove:hover {
+        border-color: #c96a7a;
+        background: #fff7f8;
+    }
+
+    .github-repository-list {
+        display: grid;
+        gap: 7px;
+        margin-top: 8px;
+    }
+
+    .github-repository {
+        border-radius: 8px;
+        padding: 9px 11px;
+        background: #fff;
+        color: var(--profile-blue);
+        font-weight: 650;
+        text-decoration: none;
     }
 
     @media (max-width: 700px) {
@@ -399,5 +789,36 @@
 
         .profile-main-heading h2 {
             font-size: 17px;
+        }
+
+        .profile-expertise-controls,
+        .github-import-input-row {
+            grid-template-columns: 1fr;
+        }
+
+        #github-import-button,
+        #expertise-add {
+            width: 100%;
+        }
+
+        .profile-expertise-heading-meta {
+            align-items: flex-end;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .github-profile-summary {
+            align-items: flex-start;
+        }
+
+        .github-import-actions {
+            align-items: stretch;
+            flex-direction: column;
+        }
+
+        .github-import-remove,
+        .github-profile-link {
+            width: 100%;
+            text-align: center;
         }
     }

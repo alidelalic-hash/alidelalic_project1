@@ -1,2 +1,7 @@
 /backend/config/config.php
+/backend/config/config.*.php
+.env
+.env.*
+*.local.php
 
+/database/test_accounts.txt

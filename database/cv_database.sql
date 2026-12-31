@@ -7,10 +7,21 @@ USE cv_social_db;
 -- ---------- users ----------
 CREATE TABLE users (
     id         INT AUTO_INCREMENT PRIMARY KEY,
-    name       VARCHAR(100),
-    role       ENUM('admin', 'moderator', 'member') NOT NULL,
-    username   VARCHAR(50),
-    created_at DATE
+    name       VARCHAR(100) NOT NULL,
+    role       ENUM('admin', 'member') NOT NULL,
+    username   VARCHAR(50) NOT NULL,
+    email      VARCHAR(254) NOT NULL,
+    phone      VARCHAR(24) NOT NULL,
+    password_hash VARCHAR(255) NOT NULL,
+    created_at DATE,
+    bio VARCHAR(500) NULL,
+    avatar MEDIUMTEXT NULL,
+    expertise TEXT NULL,
+    presence ENUM('available','away','busy') NOT NULL DEFAULT 'available',
+    is_banned TINYINT(1) NOT NULL DEFAULT 0,
+    github_username VARCHAR(39) NULL,
+    UNIQUE KEY uq_users_email (email),
+    UNIQUE KEY uq_users_username (username)
 );
 
 -- ---------- friendships ----------
@@ -29,8 +40,10 @@ CREATE TABLE posts (
     title      VARCHAR(200),
     body       TEXT,
     user_id    INT NOT NULL,
-    status     ENUM('draft', 'published', 'archived'),
+    status     ENUM('draft', 'published', 'archived') NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    cv_id INT NULL,
+    downloads INT NOT NULL DEFAULT 0,
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 );
 
@@ -65,8 +78,61 @@ CREATE TABLE CVs (
     created_at         TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     created_by_user_Id INT,
     temp_id            INT,
+    content MEDIUMTEXT NULL,
+    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     FOREIGN KEY (created_by_user_Id) REFERENCES users(id)     ON DELETE CASCADE,
     FOREIGN KEY (temp_id)            REFERENCES templates(id) ON DELETE SET NULL
+);
+
+ALTER TABLE posts
+    ADD UNIQUE KEY uq_posts_cv_id (cv_id),
+    ADD CONSTRAINT fk_posts_cv FOREIGN KEY (cv_id) REFERENCES CVs(id) ON DELETE CASCADE;
+
+CREATE TABLE post_reactions (
+    post_id INT NOT NULL,
+    user_id INT NOT NULL,
+    type ENUM('like','dislike') NOT NULL,
+    PRIMARY KEY (post_id, user_id),
+    FOREIGN KEY (post_id) REFERENCES posts(id) ON DELETE CASCADE,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+CREATE TABLE comments (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    post_id INT NOT NULL,
+    user_id INT NOT NULL,
+    body VARCHAR(500) NOT NULL,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (post_id) REFERENCES posts(id) ON DELETE CASCADE,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+CREATE TABLE cv_shares (
+    cv_id INT NOT NULL,
+    user_id INT NOT NULL,
+    PRIMARY KEY (cv_id, user_id),
+    FOREIGN KEY (cv_id) REFERENCES CVs(id) ON DELETE CASCADE,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+CREATE TABLE reports (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    reporter_id INT NOT NULL,
+    target_type ENUM('user','post','comment') NOT NULL,
+    target_id INT NOT NULL,
+    reason VARCHAR(500) NOT NULL,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (reporter_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+CREATE TABLE messages (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    sender_id INT NOT NULL,
+    recipient_id INT NOT NULL,
+    body VARCHAR(500) NOT NULL,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (sender_id) REFERENCES users(id) ON DELETE CASCADE,
+    FOREIGN KEY (recipient_id) REFERENCES users(id) ON DELETE CASCADE
 );
 
 -- =====================================================
@@ -74,12 +140,12 @@ CREATE TABLE CVs (
 -- =====================================================
 
 -- users
-INSERT INTO users (id, name, role, username, created_at) VALUES
-(1, 'Amar Hodžić',    'admin',     'amar_h',   '2026-01-10'),
-(2, 'Lejla Begić',    'moderator', 'lejla_b',  '2026-02-14'),
-(3, 'Emir Kovač',     'member',    'emir_k',   '2026-03-03'),
-(4, 'Sara Delić',     'member',    'sara_d',   '2026-04-21'),
-(5, 'Tarik Mehić',    'member',    'tarik_m',  '2026-05-30');
+INSERT INTO users (id, name, role, username, email, phone, password_hash, created_at) VALUES
+(1, 'Amar Hodžić',    'admin',     'amar_h',   'amar.h@example.com', '+38761000001', '$2y$10$kHfQ14j1t8zw7Ng9IWutyOrzK9CRWWymRQO2KOmaqlpgjDu/z/dHW', '2026-01-10'),
+(2, 'Lejla Begić',    'member'   , 'lejla_b',  'lejla.b@example.com', '+38761000002', '$2y$10$kHfQ14j1t8zw7Ng9IWutyOrzK9CRWWymRQO2KOmaqlpgjDu/z/dHW', '2026-02-14'),
+(3, 'Emir Kovač',     'member',    'emir_k',   'emir.k@example.com', '+38761000003', '$2y$10$kHfQ14j1t8zw7Ng9IWutyOrzK9CRWWymRQO2KOmaqlpgjDu/z/dHW', '2026-03-03'),
+(4, 'Sara Delić',     'member',    'sara_d',   'sara.d@example.com', '+38761000004', '$2y$10$kHfQ14j1t8zw7Ng9IWutyOrzK9CRWWymRQO2KOmaqlpgjDu/z/dHW', '2026-04-21'),
+(5, 'Tarik Mehić',    'member',    'tarik_m',  'tarik.m@example.com', '+38761000005', '$2y$10$kHfQ14j1t8zw7Ng9IWutyOrzK9CRWWymRQO2KOmaqlpgjDu/z/dHW', '2026-05-30');
 
 -- friendships
 INSERT INTO friendships (relation_id, user_Id_1, user_Id_2, status) VALUES

@@ -636,6 +636,224 @@ button {
     line-height: 1.5;
 }
 
+.main-template-item {
+    display: grid;
+    grid-template-columns: minmax(120px, 180px) 1fr;
+    align-items: center;
+    gap: 12px;
+    margin-top: 8px;
+    padding: 10px 0;
+    border-top: 1px solid #edf0f5;
+}
+
+.main-template-item h3,
+.main-template-item p {
+    margin: 0;
+}
+
+.main-template-item h3 {
+    color: var(--main-ink);
+    font-size: 13px;
+}
+
+.main-template-item p {
+    color: var(--main-muted);
+    font-size: 12px;
+}
+
+.main-empty-state {
+    margin: 12px 0 0;
+    border: 1px dashed var(--main-border);
+    border-radius: 12px;
+    padding: 18px;
+    color: var(--main-muted);
+    text-align: center;
+}
+
+.main-feed {
+    margin-top: 34px;
+}
+
+.main-feed-list {
+    display: grid;
+    gap: 16px;
+}
+
+.main-feed-card {
+    border: 1px solid rgba(226, 231, 239, 0.95);
+    border-radius: 16px;
+    padding: 18px;
+    background: #fff;
+    box-shadow: 0 8px 26px rgba(35, 52, 90, 0.055);
+}
+
+.main-feed-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.main-feed-author-avatar,
+.main-comment-avatar {
+    width: 38px;
+    height: 38px;
+    flex: 0 0 auto;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 0 0 1px var(--main-border);
+}
+
+.main-feed-header span {
+    color: var(--main-muted);
+    font-size: 12px;
+}
+
+.main-feed-card h3 {
+    margin: 12px 0 5px;
+}
+
+.main-feed-card > p {
+    margin: 0 0 12px;
+    color: var(--main-muted);
+}
+
+.main-feed-thumbnail {
+    width: min(420px, 100%);
+    margin: 12px 0;
+}
+
+.main-feed-thumbnail .cv-render-sheet {
+    width: 100%;
+}
+
+.main-feed-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.main-feed-actions button,
+.main-feed-load-more {
+    min-height: 38px;
+    border: 1px solid #ccd5e5;
+    border-radius: 9px;
+    padding: 8px 11px;
+    background: #fff;
+    color: #334b91;
+    font-weight: 700;
+}
+
+.main-feed-load-more {
+    display: block;
+    margin: 18px auto 0;
+}
+
+.main-comments-form {
+    display: grid;
+    gap: 8px;
+    padding: 16px;
+}
+
+.main-comments-form textarea {
+    min-height: 78px;
+    border: 1px solid #ccd5e5;
+    border-radius: 10px;
+    padding: 10px;
+    resize: vertical;
+}
+
+.main-comments-form button {
+    min-height: 40px;
+    border: 0;
+    border-radius: 9px;
+    background: #334b91;
+    color: #fff;
+    font-weight: 700;
+}
+
+.main-admin-panel {
+    margin-top: 34px;
+    padding: 22px;
+    border: 1px solid rgba(226, 231, 239, 0.95);
+    border-radius: 15px;
+    background: #fff;
+    box-shadow: 0 8px 26px rgba(35, 52, 90, 0.055);
+}
+
+.main-admin-panel[hidden] {
+    display: none;
+}
+
+.admin-crud-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.admin-crud-tabs button,
+.admin-crud-create,
+.admin-crud-actions button {
+    min-height: 38px;
+    border: 1px solid #ccd5e5;
+    border-radius: 9px;
+    padding: 8px 12px;
+    background: #fff;
+    color: #334b91;
+    font-weight: 700;
+}
+
+.admin-crud-tabs button.is-active {
+    border-color: #334b91;
+    background: #334b91;
+    color: #fff;
+}
+
+.admin-crud-content {
+    display: grid;
+    gap: 10px;
+}
+
+.admin-crud-content h3 {
+    margin: 4px 0;
+    text-transform: capitalize;
+}
+
+.admin-crud-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 12px;
+    border: 1px solid #e2e7ef;
+    border-radius: 12px;
+    padding: 12px;
+}
+
+.admin-crud-row pre {
+    max-height: 180px;
+    overflow: auto;
+    margin: 0;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.admin-crud-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.admin-user-ban-status {
+    display: inline-block;
+    margin-left: 8px;
+    border-radius: 999px;
+    padding: 4px 8px;
+    background: #edf2ff;
+    color: #5269aa;
+    font-size: 10px;
+    font-weight: 750;
+}
+
 .main-secondary-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));

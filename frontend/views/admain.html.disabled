@@ -7,7 +7,9 @@
     <title>Admin Main | CVer</title>
     <link rel="stylesheet" href="../assets/main.css">
     <link rel="stylesheet" href="../assets/admain.css">
+    <script src="../assets/api.js" defer></script>
     <script src="../assets/main.js" defer></script>
+    <script src="../assets/admain.js" defer></script>
 </head>
 <body>
     <div class="main-app">
@@ -76,6 +78,10 @@
                 <span class="main-sidebar-caption">Administrator workspace</span>
             </div>
             <nav class="main-sidebar-nav">
+                <a class="main-sidebar-link" href="#/maker">
+                    <span class="main-nav-icon" aria-hidden="true">＋</span>
+                    <span>Create CV</span>
+                </a>
                 <a class="main-sidebar-link" href="#/profile#profile-settings">
                     <span class="main-nav-icon" aria-hidden="true">⚙</span>
                     <span>Settings</span>

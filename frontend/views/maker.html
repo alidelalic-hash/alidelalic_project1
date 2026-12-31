@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV Maker | CVer</title>
+    <link rel="stylesheet" href="../assets/maker.css?v=2">
+    <script src="../assets/api.js?v=2" defer></script>
+    <script src="../assets/cv-render.js?v=2" defer></script>
+    <script src="../assets/maker.js?v=2" defer></script>
+</head>
+<body>
+    <main class="maker-page">
+        <header class="maker-navbar">
+            <button class="maker-nav-button" type="button" id="maker-back" aria-label="Leave CV Maker">Back</button>
+            <a class="maker-brand" href="#/main">CVer</a>
+            <div class="maker-actions">
+                <button class="maker-action-button" type="button" id="download-cv">Download CV</button>
+                <button class="maker-action-button" type="button" id="save-draft-cv">Save draft</button>
+                <button class="maker-action-button maker-action-primary" type="button" id="upload-cv">Post CV</button>
+            </div>
+        </header>
+
+        <div class="maker-layout">
+            <aside class="maker-tools" aria-label="CV customization tools">
+                <button class="maker-tool-toggle" type="button" id="colour-toggle" aria-expanded="false">
+                    Colours
+                </button>
+                <section class="maker-colour-panel" id="colour-panel" hidden>
+                    <p>Customise your CV</p>
+                    <div class="maker-colour-tabs" role="group" aria-label="Choose which area to colour">
+                        <button type="button" data-colour-target="background" class="is-active" aria-pressed="true">Background</button>
+                        <button type="button" data-colour-target="frame" aria-pressed="false">Frame</button>
+                    </div>
+                    <div class="maker-palette" aria-label="Colour palette">
+                        <button type="button" data-colour="#f7f4ee" class="maker-swatch-warm" aria-label="Warm white"></button>
+                        <button type="button" data-colour="#ffffff" class="maker-swatch-white" aria-label="White"></button>
+                        <button type="button" data-colour="#dce7ff" class="maker-swatch-blue" aria-label="Light blue"></button>
+                        <button type="button" data-colour="#dff4e7" class="maker-swatch-mint" aria-label="Mint"></button>
+                        <button type="button" data-colour="#f5ddcf" class="maker-swatch-peach" aria-label="Peach"></button>
+                    </div>
+                    <label for="custom-colour">Custom colour</label>
+                    <input id="custom-colour" type="color" value="#f7f4ee">
+                </section>
+
+                <button class="maker-tool-toggle" type="button" id="stickers-toggle" aria-expanded="false">
+                    Stickers
+                </button>
+                <section class="maker-stickers-panel" id="stickers-panel" hidden>
+                    <p>Sticker tray</p>
+                    <div class="maker-sticker-list" id="maker-sticker-list"></div>
+                    <div class="maker-sticker-dropzone" id="sticker-dropzone">
+                        <span>Sticker drop area</span>
+                    </div>
+                </section>
+                <div class="maker-layout-picker" role="group" aria-label="CV layout">
+                    <button type="button" data-temp-id="1" class="is-active" aria-pressed="true">Classic</button>
+                    <button type="button" data-temp-id="2" aria-pressed="false">Modern</button>
+                    <button type="button" data-temp-id="3" aria-pressed="false">Creative</button>
+                </div>
+            </aside>
+
+            <form class="maker-editor" id="cv-form">
+                <section class="maker-photo-section" aria-labelledby="photo-heading">
+                    <h2 id="photo-heading">Profile photo</h2>
+                    <label class="maker-photo-drop" id="photo-drop" for="cv-photo">
+                        <img id="photo-preview" alt="" hidden>
+                        <span id="photo-placeholder">Drop a photo here or click to choose</span>
+                        <input id="cv-photo" type="file" accept="image/*" hidden>
+                    </label>
+                </section>
+
+                <div class="maker-fields">
+                    <label>Full name
+                        <input type="text" id="cv-name" maxlength="100" placeholder="Your full name">
+                    </label>
+                    <label>Proficient in
+                        <textarea id="cv-skills" rows="3" placeholder="Example: UX design, JavaScript, teamwork"></textarea>
+                    </label>
+                    <fieldset class="maker-date-group">
+                        <legend>Date of birth</legend>
+                        <select id="birth-day" aria-label="Birth day"></select>
+                        <select id="birth-month" aria-label="Birth month"></select>
+                        <select id="birth-year" aria-label="Birth year"></select>
+                    </fieldset>
+                    <div class="maker-language-picker">
+                        <label for="spoken-language">Spoken languages</label>
+                        <select id="spoken-language"></select>
+                        <button type="button" id="add-language">Add language</button>
+                        <div class="maker-language-list" id="language-list" aria-live="polite"></div>
+                    </div>
+                    <label>Level of education
+                        <select id="education-level">
+                            <option value="">Select a level</option>
+                            <option>Primary education</option>
+                            <option>Secondary education</option>
+                            <option>High school diploma</option>
+                            <option>Associate degree</option>
+                            <option>Bachelor's degree</option>
+                            <option>Master's degree</option>
+                            <option>Doctorate / PhD</option>
+                            <option>Professional certificate</option>
+                        </select>
+                    </label>
+                    <label>Hobbies
+                        <textarea id="cv-hobbies" rows="3" placeholder="Write your hobbies"></textarea>
+                    </label>
+                </div>
+            </form>
+
+            <section class="maker-preview-wrap" aria-label="CV preview">
+                <div class="maker-cv-preview" id="cv-preview">
+                    <div class="maker-preview-frame">
+                        <div class="maker-preview-photo" id="preview-photo">Photo</div>
+                        <h1 id="preview-name">Your Name</h1>
+                        <p class="maker-preview-role">CV Profile</p>
+                        <h2>Proficient in</h2>
+                        <p id="preview-skills">Add your skills and expertise.</p>
+                        <h2>Date of birth</h2>
+                        <p id="preview-birth">Not provided</p>
+                        <h2>Languages</h2>
+                        <p id="preview-languages">No languages added</p>
+                        <h2>Education</h2>
+                        <p id="preview-education">Not provided</p>
+                        <h2>Hobbies</h2>
+                        <p id="preview-hobbies">Not provided</p>
+                    </div>
+                </div>
+                <p class="maker-upload-status" id="maker-status" role="status" aria-live="polite"></p>
+            </section>
+        </div>
+        <div class="maker-leave-modal" id="maker-leave-modal" role="dialog" aria-modal="true" aria-labelledby="maker-leave-title" hidden>
+            <div class="maker-leave-card">
+                <h2 id="maker-leave-title">Leave CV Maker?</h2>
+                <p>Unsaved changes may be lost.</p>
+                <div class="maker-leave-actions">
+                    <button type="button" id="maker-leave-cancel">Keep editing</button>
+                    <button type="button" id="maker-leave-confirm">Leave</button>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
